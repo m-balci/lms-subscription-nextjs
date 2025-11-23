@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
         const clerkId = session.metadata?.clerkId as string;
 
-        if (clerkId) {
+        if (!clerkId) {
           return NextResponse.json(
             {
               error: "Webhook: Missing clerkId",
